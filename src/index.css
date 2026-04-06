@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 99 102 241; /* indigo-500 */
+    --background: 248 250 252; /* slate-50 */
+    --foreground: 15 23 42; /* slate-900 */
+    --card: 255 255 255;
+    --border: 241 245 249; /* slate-100 */
+  }
+
+  .dark {
+    --primary: 99 102 241;
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+    --card: 30 41 59; /* slate-800 */
+    --border: 51 65 85; /* slate-700 */
+  }
+
+  body {
+    @apply transition-colors duration-300;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/50 shadow-soft hover:shadow-premium transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-md border border-white/20 dark:border-slate-700/30;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:text-slate-900 dark:hover:text-white transition-all duration-200;
+  }
+
+  .nav-link-active {
+    @apply bg-indigo-600/10 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300 dark:bg-slate-600;
+}
+
+/* Recharts Overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: currentColor;
+  opacity: 0.05;
+}
+
+.recharts-default-tooltip {
+  @apply !bg-white dark:!bg-slate-800 !border-slate-100 dark:!border-slate-700 !rounded-xl !shadow-premium !px-3 !py-2;
+}
